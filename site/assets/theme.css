@@ -40,6 +40,6 @@
   [data-theme="dark"] #research .paper-meta .venue-detail { background: #303943; }
   [data-theme="dark"] #research .paper-resources { border-color: var(--line); }
   [data-theme="dark"] .opportunity { background: #443b22; border-left-color: #d1aa48; }
-  [data-theme="dark"] .institution-logo.hkust { background: #fdfdfc; }
+  [data-theme="dark"] .institution-logo.hkust img { filter: brightness(1.8) saturate(.75); }
 }
 @media print { .theme-toggle { display: none; } }

@@ -13,7 +13,7 @@
   const apply = () => {
     const theme = preference || (system.matches ? 'dark' : 'light');
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#191e24' : '#fcfcfd');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#151311' : '#faf6f0');
     if (button) {
       const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
       button.setAttribute('aria-label', label);
