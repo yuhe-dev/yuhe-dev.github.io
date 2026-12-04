@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/redesign.css?v=20261205b">
+  <link rel="stylesheet" href="assets/redesign.css?v=20261205c">
   <link rel="stylesheet" href="assets/project-image-viewer.css?v=2">
 </head>
 <body>
@@ -180,11 +180,8 @@
             </a>
           </figure>
           <div class="paper-copy">
-            <div class="paper-meta paper-meta-a">
-              <span class="venue venue-chi">CHI ’27</span>
-              <span class="venue-status">Under review</span>
-            </div>
             <h3>SliceTune: Supporting Interactive Intent-Guided Slice Finding for Model Validation</h3>
+            <p class="paper-citation-venue">CHI ’27<span class="citation-sep" aria-hidden="true">·</span><span class="citation-status">Under review</span></p>
             <p class="paper-summary">SliceTune grounds natural-language validation intents in interpretable data attributes. A Feature Graph combines attribute relevance with user feedback to guide failure-slice discovery, while coordinated visual evidence supports model diagnosis and data repair planning.</p>
             <div class="paper-resources">
               <a href="assets/slicetune-system.pdf">Figure PDF <span aria-hidden="true">↗</span></a>
@@ -196,15 +193,13 @@
         <article class="paper" id="skillcontour" data-themes="human agents">
           <figure class="paper-figure">
             <a class="figure-link" href="assets/skillcontour-system.png" aria-label="Open the full SkillContour system figure">
+              <span class="figure-stamp">CHI ’27</span>
               <img src="assets/skillcontour-system.png" alt="SkillContour system overview" width="2000" height="1250" loading="lazy">
             </a>
           </figure>
           <div class="paper-copy">
-            <div class="paper-meta paper-meta-b">
-              <span class="venue venue-chi">CHI ’27</span>
-              <span class="venue-status">Under review</span>
-            </div>
             <h3>SkillContour: Steering Agent Skill Consolidation with Behavioral Evidence</h3>
+            <p class="paper-stamp-status">Under review</p>
             <p class="paper-summary">SkillContour supports human review of agent skill consolidation by linking source patches, synthesized instructions, and execution traces. Reviewers can revise skill groupings and refinement intents, then re-synthesize and replay candidate skills before committing an update.</p>
             <div class="paper-resources">
               <a href="assets/skillcontour-system.pdf">Figure PDF <span aria-hidden="true">↗</span></a>
@@ -220,11 +215,13 @@
             </a>
           </figure>
           <div class="paper-copy">
-            <div class="paper-meta paper-meta-c">
-              <span class="venue venue-arr">ARR</span>
-              <span class="venue-status">Under review</span>
+            <div class="paper-header-index">
+              <h3><a href="https://arxiv.org/abs/2608.15165">SkillCommit: Evolving Agent Skills through Behaviorally Validated Scope Expansion</a></h3>
+              <div class="paper-index-col">
+                <span class="paper-index-venue">ARR</span>
+                <span class="paper-index-status">Under review</span>
+              </div>
             </div>
-            <h3><a href="https://arxiv.org/abs/2608.15165">SkillCommit: Evolving Agent Skills through Behaviorally Validated Scope Expansion</a></h3>
             <p class="authors"><strong>Yu He</strong>, <a href="https://vicayang.cc/">Weikai Yang</a></p>
             <p class="paper-summary">SkillCommit turns task-specific repairs into reusable agent skills without updating model parameters. Cross-instance replay and mechanism checks establish behavioral compatibility before consolidation; merged skills are committed only after replay confirms that their source repairs remain effective.</p>
             <div class="paper-resources">
@@ -242,11 +239,9 @@
             </a>
           </figure>
           <div class="paper-copy">
-            <div class="paper-meta paper-meta-a">
-              <span class="venue venue-chi">CHI ’26</span>
-            </div>
             <h3><a href="https://doi.org/10.1145/3772318.3791211">NetworkCanvas: Supporting Progressive Network Visualization Exploration via Adaptive Recommendations</a></h3>
             <p class="authors">Wenchao Li, Yuewen Gao, <strong>Yu He</strong>, Cong Zhu, Ke Xu</p>
+            <p class="paper-citation-venue">CHI ’26</p>
             <p class="paper-summary">NetworkCanvas guides open-ended network exploration through recommendations that adapt to user feedback. An analytic state graph preserves branching exploration histories, while a context-aware feedback interpreter suggests analytical continuations based on users’ selections.</p>
             <div class="paper-resources">
               <a href="https://doi.org/10.1145/3772318.3791211" aria-label="NetworkCanvas DOI">DOI <span aria-hidden="true">↗</span></a>
@@ -259,13 +254,11 @@
         <article class="paper" id="mssr" data-themes="data">
           <figure class="paper-figure">
             <a class="figure-link" href="assets/mssr.png" aria-label="Open the full MSSR framework image">
+              <span class="figure-stamp">arXiv ’26</span>
               <img src="assets/mssr.png" alt="MSSR framework illustrating memory-aware adaptive replay for continual fine-tuning" width="1519" height="887" loading="lazy">
             </a>
           </figure>
           <div class="paper-copy">
-            <div class="paper-meta paper-meta-b">
-              <span class="venue venue-preprint">arXiv ’26</span>
-            </div>
             <h3><a href="https://arxiv.org/abs/2603.09892">MSSR: Memory-Aware Adaptive Replay for Continual LLM Fine-Tuning</a></h3>
             <p class="authors">Yiyang Lu, <strong>Yu He</strong>, Jianlong Chen, Hongyuan Zha</p>
             <p class="paper-summary">MSSR addresses catastrophic forgetting in continual LLM fine-tuning through memory-aware experience replay. It estimates sample-level memory strength and adaptively schedules rehearsal, balancing retention of previously learned knowledge with adaptation to new tasks.</p>
@@ -285,8 +278,8 @@
             </a>
           </figure>
           <div class="paper-copy">
-            <div class="paper-meta paper-meta-c">
-              <span class="venue venue-cadcg">CCF CAD/CG</span>
+            <div class="paper-meta paper-meta-mono">
+              <span class="venue">CCF CAD/CG</span>
             </div>
             <h3>NewsTract — Multimodal Analysis of News Videos: Event-based Visual Summarization over Serial Broadcasts</h3>
             <p class="authors">Yuewen Gao, <strong>Yu He</strong>, Xianglei Lv, Yingying Dong, Ke Xu</p>

@@ -671,6 +671,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   width: 100%;
 }
 .figure-link {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -708,7 +709,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .paper-meta {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 8px;
@@ -717,60 +718,102 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .venue {
   display: inline-flex;
   align-items: center;
-  font: 600 12px/1.3 var(--font-mono);
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-  --venue-color: var(--ink);
-}
-.venue-chi { --venue-color: var(--venue-chi); }
-.venue-arr { --venue-color: var(--venue-arr); }
-.venue-preprint { --venue-color: var(--venue-arxiv); }
-.venue-cadcg { --venue-color: var(--venue-cadcg); }
-.venue-earlier { --venue-color: var(--venue-earlier); }
-
-/* Option A: Editorial Eyebrow (pure typography, zero box/fill/dot) */
-.paper-meta-a .venue {
-  color: var(--venue-color);
-  padding: 0;
-}
-.paper-meta-a .venue-status::before {
-  content: "/";
-  margin-right: 8px;
-  font: 400 11.5px/1 var(--font-mono);
-  font-style: normal;
-  color: var(--line-strong);
-}
-
-/* Option B: Left Spine Rule (2.5px solid color bar + crisp ink text) */
-.paper-meta-b {
-  align-items: center;
-  gap: 10px;
-}
-.paper-meta-b .venue {
-  border-left: 2.5px solid var(--venue-color);
-  padding: 1px 0 1px 8px;
-  color: var(--ink);
-  line-height: 1.15;
-}
-
-/* Option C: Crisp Monochrome Paper Tag (pure paper bg + 1px hairline + ink) */
-.paper-meta-c {
-  align-items: center;
-  gap: 9px;
-}
-.paper-meta-c .venue {
-  padding: 2px 8px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-  color: var(--ink);
-  font-size: 11.5px;
+  font: 600 11.5px/1.3 var(--font-mono);
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .venue-status {
   font: italic 400 13.5px/1.35 var(--font-serif);
   color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   4 Systemic Venue Design Routes (Side-by-Side Comparison)
+   -------------------------------------------------------------------------- */
+
+/* Route 1: Academic Citation Flow (Zero badge; italic Newsreader below title/authors) */
+.paper-citation-venue {
+  margin: -2px 0 10px;
+  font: italic 500 15.5px/1.4 var(--font-serif);
+  color: var(--accent);
+}
+.paper-citation-venue .citation-sep {
+  font-style: normal;
+  color: var(--line-strong);
+  margin: 0 6px;
+}
+.paper-citation-venue .citation-status {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Route 2: Teaser Frame Corner Stamp (Zero text-column badge; flush-top title) */
+.figure-stamp {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 2.5px 7px;
+  border-radius: 2px;
+  background: rgba(28, 25, 23, 0.88);
+  color: #faf6f0;
+  font: 600 10.5px/1.25 var(--font-mono);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.paper-stamp-status {
+  margin: -2px 0 9px;
+  font: italic 400 14px/1.4 var(--font-serif);
+  color: var(--muted);
+}
+
+/* Route 3: Swiss Editorial Right-Aligned Index (Title left, venue right column) */
+.paper-header-index {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 6px;
+}
+.paper-header-index h3 {
+  margin: 0;
+}
+.paper-index-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  padding-top: 3px;
+  text-align: right;
+}
+.paper-index-venue {
+  font: 600 12px/1.25 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.paper-index-status {
+  margin-top: 2px;
+  font: italic 400 12.5px/1.3 var(--font-serif);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Route 4: Monochrome Micro-Stamp (Single unified ink tone, ultra-compact, zero rainbow) */
+.paper-meta-mono {
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.paper-meta-mono .venue {
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 10.5px/1.3 var(--font-mono);
+  letter-spacing: 0.05em;
 }
 .venue-status a {
   color: var(--muted);
@@ -1182,6 +1225,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   }
   .paper-copy { order: 1; }
   .paper-figure { order: 2; }
+  .paper-header-index {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .paper-index-col {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    padding-top: 0;
+    text-align: left;
+  }
+  .paper-index-status {
+    margin-top: 0;
+  }
 
   .news-row, .honors li {
     grid-template-columns: 82px minmax(0, 1fr);
