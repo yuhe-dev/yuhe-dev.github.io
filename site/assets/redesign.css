@@ -60,22 +60,12 @@
   --pillar-agents: #265942;
   --pillar-human: #9c4727;
 
-  /* Editorial letterpress venue tags (airy tinted wash + hairline + deep ink) */
-  --badge-chi-bg: rgba(24, 78, 99, 0.07);
-  --badge-chi-border: rgba(24, 78, 99, 0.22);
-  --badge-chi-ink: #154759;
-  --badge-arr-bg: rgba(176, 70, 40, 0.07);
-  --badge-arr-border: rgba(176, 70, 40, 0.24);
-  --badge-arr-ink: #9c3b1f;
-  --badge-arxiv-bg: rgba(38, 89, 66, 0.07);
-  --badge-arxiv-border: rgba(38, 89, 66, 0.22);
-  --badge-arxiv-ink: #22543d;
-  --badge-cadcg-bg: rgba(122, 68, 40, 0.07);
-  --badge-cadcg-border: rgba(122, 68, 40, 0.22);
-  --badge-cadcg-ink: #733f24;
-  --badge-earlier-bg: rgba(74, 66, 58, 0.06);
-  --badge-earlier-border: rgba(74, 66, 58, 0.18);
-  --badge-earlier-ink: #4a423a;
+  /* Editorial venue ink tones (for typography & spine rules, zero muddy fills) */
+  --venue-chi: #154759;
+  --venue-arr: #9c3b1f;
+  --venue-arxiv: #22543d;
+  --venue-cadcg: #733f24;
+  --venue-earlier: #4a423a;
 
   /* Typography */
   --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -113,21 +103,11 @@
     --pillar-agents: #7ec49f;
     --pillar-human: #e28d6e;
 
-    --badge-chi-bg: rgba(125, 184, 207, 0.12);
-    --badge-chi-border: rgba(125, 184, 207, 0.30);
-    --badge-chi-ink: #9bd0e4;
-    --badge-arr-bg: rgba(226, 131, 101, 0.12);
-    --badge-arr-border: rgba(226, 131, 101, 0.30);
-    --badge-arr-ink: #ebb09c;
-    --badge-arxiv-bg: rgba(126, 196, 159, 0.12);
-    --badge-arxiv-border: rgba(126, 196, 159, 0.28);
-    --badge-arxiv-ink: #9ed9b9;
-    --badge-cadcg-bg: rgba(226, 141, 110, 0.12);
-    --badge-cadcg-border: rgba(226, 141, 110, 0.28);
-    --badge-cadcg-ink: #f0beaa;
-    --badge-earlier-bg: rgba(191, 182, 170, 0.10);
-    --badge-earlier-border: rgba(191, 182, 170, 0.24);
-    --badge-earlier-ink: #bfb6aa;
+    --venue-chi: #8ec5da;
+    --venue-arr: #e7987e;
+    --venue-arxiv: #8fd0ad;
+    --venue-cadcg: #e7a58a;
+    --venue-earlier: #bfb6aa;
   }
 }
 
@@ -728,7 +708,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .paper-meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 8px;
@@ -737,31 +717,59 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .venue {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 9px 2px 8px;
-  border-radius: 4px;
-  border: 1px solid transparent;
-  font: 600 11.5px/1.4 var(--font-mono);
-  letter-spacing: 0.02em;
+  font: 600 12px/1.3 var(--font-mono);
+  letter-spacing: 0.05em;
   white-space: nowrap;
+  --venue-color: var(--ink);
 }
-.venue::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.72;
-  flex: 0 0 5px;
+.venue-chi { --venue-color: var(--venue-chi); }
+.venue-arr { --venue-color: var(--venue-arr); }
+.venue-preprint { --venue-color: var(--venue-arxiv); }
+.venue-cadcg { --venue-color: var(--venue-cadcg); }
+.venue-earlier { --venue-color: var(--venue-earlier); }
+
+/* Option A: Editorial Eyebrow (pure typography, zero box/fill/dot) */
+.paper-meta-a .venue {
+  color: var(--venue-color);
+  padding: 0;
 }
-.venue-chi { background: var(--badge-chi-bg); border-color: var(--badge-chi-border); color: var(--badge-chi-ink); }
-.venue-arr { background: var(--badge-arr-bg); border-color: var(--badge-arr-border); color: var(--badge-arr-ink); }
-.venue-preprint { background: var(--badge-arxiv-bg); border-color: var(--badge-arxiv-border); color: var(--badge-arxiv-ink); }
-.venue-cadcg { background: var(--badge-cadcg-bg); border-color: var(--badge-cadcg-border); color: var(--badge-cadcg-ink); }
-.venue-earlier { background: var(--badge-earlier-bg); border-color: var(--badge-earlier-border); color: var(--badge-earlier-ink); }
+.paper-meta-a .venue-status::before {
+  content: "/";
+  margin-right: 8px;
+  font: 400 11.5px/1 var(--font-mono);
+  font-style: normal;
+  color: var(--line-strong);
+}
+
+/* Option B: Left Spine Rule (2.5px solid color bar + crisp ink text) */
+.paper-meta-b {
+  align-items: center;
+  gap: 10px;
+}
+.paper-meta-b .venue {
+  border-left: 2.5px solid var(--venue-color);
+  padding: 1px 0 1px 8px;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+/* Option C: Crisp Monochrome Paper Tag (pure paper bg + 1px hairline + ink) */
+.paper-meta-c {
+  align-items: center;
+  gap: 9px;
+}
+.paper-meta-c .venue {
+  padding: 2px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--ink);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
 
 .venue-status {
-  font: italic 400 13.5px/1.4 var(--font-serif);
+  font: italic 400 13.5px/1.35 var(--font-serif);
   color: var(--muted);
 }
 .venue-status a {
