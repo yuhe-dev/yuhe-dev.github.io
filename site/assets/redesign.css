@@ -26,6 +26,64 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Fraunces Name';
+  src: url('fonts/fraunces-name-normal.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20, U+48, U+59, U+65, U+75;
+}
+@font-face {
+  font-family: 'Fraunces Name';
+  src: url('fonts/fraunces-name-italic.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+20, U+48, U+59, U+65, U+75;
+}
+@font-face {
+  font-family: 'Linux Libertine';
+  src: url('fonts/chi/libertine-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Linux Libertine';
+  src: url('fonts/chi/libertine-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Linux Libertine';
+  src: url('fonts/chi/libertine-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Linux Libertine';
+  src: url('fonts/chi/libertine-bold-italic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Linux Biolinum';
+  src: url('fonts/chi/biolinum-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Shantell Sans';
+  src: url('fonts/shantell-sans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Zhi Mang Xing Name';
   src: url('fonts/zhi-mang-xing-name.ttf') format('truetype');
   font-weight: 400;
@@ -63,6 +121,9 @@
   /* Typography */
   --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-chi-prose: 'Linux Libertine', Georgia, 'Times New Roman', serif;
+  --font-chi: 'Linux Biolinum', 'Source Sans 3', sans-serif;
+  --font-playful: 'Shantell Sans', 'Source Sans 3', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-cn: 'Zhi Mang Xing Name', 'Kaiti SC', KaiTi, serif;
 
@@ -197,12 +258,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   align-items: baseline;
   gap: 8px;
   color: var(--ink);
-  font: 500 19px/1 var(--font-serif);
-  letter-spacing: -0.015em;
+  font: 500 20px/1 'Fraunces Name', var(--font-serif);
+  letter-spacing: -0.02em;
   white-space: nowrap;
   flex-shrink: 0;
 }
 .site-brand:hover { color: var(--warm); }
+.brand-word {
+  display: inline-flex;
+  align-items: baseline;
+}
+.brand-word .cap {
+  font-style: normal;
+  font-variation-settings: "SOFT" 15, "opsz" 32, "wght" 540;
+}
+.brand-word .low {
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "opsz" 32, "wght" 420;
+}
+.brand-word .sp { width: 0.22em; display: inline-block; }
 .site-brand-cn {
   font: 400 16px/1 var(--font-cn);
   color: var(--warm);
@@ -329,20 +403,127 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
-.sidebar-name-block h1 {
+
+/* InfoTypography Wordmark: 3B (2D Variable-Font Field) + 3C-2 (Semantic Lens) */
+.name-wordmark {
   margin: 0;
-  font: 500 36px/1.08 var(--font-serif);
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'Fraunces Name', var(--font-serif);
+  font-size: 38px;
+  line-height: 1.04;
   letter-spacing: -0.025em;
   color: var(--ink);
+  cursor: default;
+  user-select: text;
 }
+.name-wordmark .glyph {
+  display: inline-block;
+  transition: font-variation-settings 460ms var(--ease), color 320ms var(--ease);
+  will-change: font-variation-settings;
+}
+.name-wordmark .glyph.is-cap {
+  font-style: normal;
+  color: var(--ink);
+  font-variation-settings: "SOFT" 15, "opsz" 72, "wght" 520;
+}
+.name-wordmark .glyph.is-low {
+  font-style: italic;
+  color: var(--ink-secondary);
+  font-variation-settings: "SOFT" 100, "opsz" 72, "wght" 400;
+}
+.name-wordmark .sp {
+  width: 0.22em;
+  display: inline-block;
+}
+
+/* 3C-2 Semantic Lens States */
+.name-wordmark[data-lens="data"] .glyph.is-cap {
+  font-variation-settings: "SOFT" 0, "opsz" 144, "wght" 620;
+  color: var(--pillar-data);
+}
+.name-wordmark[data-lens="data"] .glyph.is-low {
+  font-variation-settings: "SOFT" 0, "opsz" 144, "wght" 460;
+  color: var(--ink);
+}
+.name-wordmark[data-lens="agents"] .g1 {
+  font-variation-settings: "SOFT" 35, "opsz" 72, "wght" 380;
+  color: var(--ink-secondary);
+}
+.name-wordmark[data-lens="agents"] .g2 {
+  font-variation-settings: "SOFT" 55, "opsz" 72, "wght" 470;
+  color: var(--ink);
+}
+.name-wordmark[data-lens="agents"] .g3 {
+  font-variation-settings: "SOFT" 70, "opsz" 72, "wght" 580;
+  color: var(--pillar-agents);
+}
+.name-wordmark[data-lens="agents"] .g4 {
+  font-variation-settings: "SOFT" 90, "opsz" 72, "wght" 700;
+  color: var(--pillar-agents);
+}
+.name-wordmark[data-lens="human"] .glyph.is-cap {
+  font-variation-settings: "SOFT" 100, "opsz" 36, "wght" 520;
+  color: var(--pillar-human);
+}
+.name-wordmark[data-lens="human"] .glyph.is-low {
+  font-variation-settings: "SOFT" 100, "opsz" 36, "wght" 440;
+  color: var(--ink);
+}
+
 .sidebar-name-block .chinese-name {
   font: 400 28px/1 var(--font-cn);
   color: var(--warm);
   letter-spacing: 0.05em;
   transform: translateY(-1px);
 }
+
+/* 3C-1 Proportional Section Reading-Progress Track */
+.reading-track-wrap {
+  margin: 8px 0 0;
+  width: 188px;
+}
+.reading-track {
+  display: grid;
+  grid-template-columns: 22fr 44fr 14fr 20fr;
+  gap: 4px;
+  height: 3px;
+  --track-color: var(--warm);
+}
+.track-seg {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: var(--line);
+  border-radius: 1px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.track-seg:hover {
+  background: var(--line-strong);
+}
+.track-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--track-color);
+  transition: width 110ms linear, background-color 320ms var(--ease);
+}
+.track-caption {
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 400 11px/1.3 var(--font-mono);
+  color: var(--muted);
+}
+.track-active {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
 .sidebar-affiliation {
   margin: 0;
   font: 400 14.5px/1.45 var(--font-sans);
@@ -410,7 +591,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .bio-para {
   margin: 0 0 15px;
-  font: 400 17.5px/1.68 var(--font-sans);
+  font: 400 18.5px/1.66 var(--font-chi-prose);
   color: var(--ink-secondary);
 }
 .bio-para:last-of-type {
@@ -439,8 +620,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   padding: 13px 18px;
   border-left: 3px solid var(--warm);
   background: var(--bg-tint);
-  font-size: 16.5px;
-  line-height: 1.6;
+  font: 400 17.5px/1.6 var(--font-chi-prose);
   color: var(--ink-secondary);
 }
 .opportunity p { margin: 0; }
@@ -476,7 +656,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .section-title {
   margin: 0;
-  font: 500 28px/1.2 var(--font-serif);
+  font: 500 26px/1.25 var(--font-playful);
   letter-spacing: -0.02em;
   color: var(--ink);
 }
@@ -550,8 +730,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .interest-card p {
   margin: 0 0 12px;
-  font-size: 15px;
-  line-height: 1.6;
+  font: 400 16.5px/1.58 var(--font-chi-prose);
   color: var(--ink-secondary);
   flex: 1;
 }
@@ -580,7 +759,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .interests-footnote {
   margin-top: 22px;
-  font-size: 15px;
+  font: 400 16.5px/1.58 var(--font-chi-prose);
   color: var(--muted);
 }
 .interests-footnote strong {
@@ -697,7 +876,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Academic Citation-Flow Venue Line (Italic Newsreader below title/authors) */
 .paper-citation-venue {
   margin: 0 0 10px;
-  font: italic 500 15.5px/1.45 var(--font-serif);
+  font: italic 400 16.5px/1.45 var(--font-chi-prose);
   color: var(--accent);
 }
 .paper-citation-venue a {
@@ -732,8 +911,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .paper h3 {
   margin: 0 0 6px;
-  font: 600 18.5px/1.36 var(--font-sans);
-  letter-spacing: -0.012em;
+  font: 700 19.5px/1.32 var(--font-chi);
+  letter-spacing: -0.008em;
   color: var(--ink);
   text-wrap: pretty;
 }
@@ -746,8 +925,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .authors {
   margin: 0 0 4px;
-  font-size: 14.5px;
-  line-height: 1.5;
+  font: 400 16px/1.5 var(--font-chi-prose);
   color: var(--muted);
 }
 .authors strong {
@@ -768,8 +946,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .paper-summary {
   margin: 0 0 12px;
-  font-size: 16px;
-  line-height: 1.62;
+  font: 400 17px/1.6 var(--font-chi-prose);
   color: var(--ink-secondary);
 }
 
@@ -830,8 +1007,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .news-row p {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.55;
+  font: 400 17px/1.55 var(--font-chi-prose);
   color: var(--ink-secondary);
 }
 .news-row a {
@@ -961,13 +1137,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .experience-title a:hover { color: var(--warm); }
 .experience-body p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
+  font: 400 16.5px/1.55 var(--font-chi-prose);
   color: var(--ink-secondary);
 }
 .experience-meta {
   color: var(--muted);
-  font-size: 14.5px;
+  font-size: 15.5px;
 }
 .experience-row .date {
   text-align: right;
@@ -986,7 +1161,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   align-items: baseline;
   padding: 9px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 15.5px;
+  font: 400 17px/1.55 var(--font-chi-prose);
   color: var(--ink-secondary);
 }
 .honors li:first-child { padding-top: 0; }
@@ -1054,8 +1229,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     width: 112px;
     flex-shrink: 0;
   }
-  .sidebar-name-block h1 { font-size: 40px; }
+  .sidebar-name-block .name-wordmark { font-size: 40px; }
   .sidebar-name-block .chinese-name { font-size: 30px; }
+  .reading-track-wrap { display: none; }
   .resource-links {
     flex-direction: row;
     flex-wrap: wrap;
@@ -1112,7 +1288,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .portrait-frame {
     width: 88px;
   }
-  .sidebar-name-block h1 { font-size: 34px; }
+  .sidebar-name-block .name-wordmark { font-size: 34px; }
   .sidebar-name-block .chinese-name { font-size: 26px; }
   .bio-para { font-size: 16.5px; }
 
@@ -1156,7 +1332,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 @media print {
-  .site-header, .skip, .research-filters, .site-footer { display: none; }
+  .site-header, .skip, .research-filters, .reading-track-wrap, .site-footer { display: none; }
   body { background: #ffffff; color: #000000; font-size: 10.5pt; }
   .page { width: 100%; max-width: none; padding: 0; }
   .paper, .interest-card, .experience-row, .news-row { break-inside: avoid; }
