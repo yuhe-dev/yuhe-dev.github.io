@@ -14,8 +14,8 @@
 
   const trackZones = [
     { label: 'About', ids: ['about', 'interests-title'], fallbackWeight: 22 },
-    { label: 'Research', ids: ['research'], fallbackWeight: 44 },
     { label: 'News', ids: ['news'], fallbackWeight: 14 },
+    { label: 'Research', ids: ['research'], fallbackWeight: 44 },
     { label: 'Background', ids: ['education', 'experience', 'honors'], fallbackWeight: 20 }
   ];
   let zoneWeights = trackZones.map(z => z.fallbackWeight / 100);

@@ -984,7 +984,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ==========================================================================
-   News Section
+   News Section — Pure High-Contrast Editorial Ledger (Zero Chartjunk)
    ========================================================================== */
 .news-list {
   list-style: none;
@@ -993,65 +993,45 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .news-row {
   display: grid;
-  grid-template-columns: 98px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 92px minmax(0, 1fr);
+  column-gap: 20px;
   align-items: baseline;
-  padding: 9px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
 }
 .news-row:first-child { padding-top: 0; }
-.news-row:last-child { border-bottom: 0; }
+.news-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.news-date {
+  font: 700 15.5px/1.5 var(--font-chi);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  white-space: nowrap;
+}
 
 .date {
-  font: 500 13px/1.5 var(--font-mono);
-  color: var(--muted);
+  font: 500 13.5px/1.5 var(--font-mono);
+  color: var(--ink-secondary);
   white-space: nowrap;
 }
 
 .news-row p {
   margin: 0;
-  font: 400 17px/1.55 var(--font-chi-prose);
-  color: var(--ink-secondary);
+  font: 400 17.5px/1.58 var(--font-chi-prose);
+  color: var(--ink);
 }
 .news-row a {
-  font-weight: 600;
+  color: var(--accent);
+  font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: rgba(24, 78, 99, 0.28);
+  text-decoration-color: rgba(24, 78, 99, 0.32);
   text-underline-offset: 3px;
 }
 .news-row a:hover {
+  color: var(--warm);
   text-decoration-color: var(--warm);
 }
-
-.news-archive {
-  margin-top: 10px;
-}
-.news-archive summary {
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 0;
-  color: var(--muted);
-  font: 500 14px/1.4 var(--font-sans);
-  list-style: none;
-  user-select: none;
-}
-.news-archive summary::-webkit-details-marker { display: none; }
-.news-archive summary::before {
-  content: "+";
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  font: 600 14px/1 var(--font-mono);
-  color: var(--warm);
-}
-.news-archive[open] summary::before { content: "−"; }
-.news-archive summary:hover { color: var(--warm); }
-.news-archive[open] summary { margin-bottom: 10px; }
-.detail-count { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
 
 /* ==========================================================================
    Education, Experience & Honors
@@ -1309,7 +1289,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .paper-copy { order: 1; }
   .paper-figure { order: 2; }
 
-  .news-row, .honors li {
+  .news-row {
+    grid-template-columns: 82px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .news-date {
+    font-size: 14.5px;
+  }
+  .news-row p {
+    font-size: 16.5px;
+  }
+  .honors li {
     grid-template-columns: 82px minmax(0, 1fr);
     gap: 10px;
   }
